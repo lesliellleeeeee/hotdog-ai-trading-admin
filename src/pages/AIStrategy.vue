@@ -95,7 +95,7 @@
           <div class="toolbar__left">
             <div class="inputWrap">
               <Icon name="search" :size="16" />
-              <input v-model="q" class="input input--inline" placeholder="搜索 推送ID / 策略名 / 用户ID / 藏品 / product_id" />
+              <input v-model="q" class="input input--inline" placeholder="搜索 推送ID / 策略名 / 用户ID / 藏品" />
             </div>
             <div class="selectWrap">
               <Icon name="filter" :size="16" />
@@ -347,9 +347,9 @@ import DetailModal from '../components/DetailModal.vue'
 import Icon from '../components/Icon.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import Tabs from '../components/Tabs.vue'
-import { appDataKey } from '../app/keys'
+import { appDataKey, dashboardRangeKey } from '../app/keys'
 import { bugs as initialBugs, strategies as pushRecords } from '../mock/data'
-import type { ActionType, BugRow, PromptRow, StrategyRow, StrategyStatus, UserTag } from '../types'
+import type { ActionType, BugRow, DashboardRange, PromptRow, StrategyRow, StrategyStatus, UserTag } from '../types'
 import { clamp, formatCny, formatNumber, formatPercent, toJsonPretty } from '../utils/format'
 
 function statusTone(status: StrategyStatus) {
@@ -369,13 +369,48 @@ const route = useRoute()
 const router = useRouter()
 
 const appData = inject(appDataKey)!
+const rangeRef = inject(dashboardRangeKey)!
 const strategyPacks = computed(() => appData.strategies)
 const prompts = computed(() => appData.prompts as PromptRow[])
 const activePrompt = computed(() => prompts.value.find((p) => p.status === '生效中') ?? prompts.value[0] ?? null)
 
+function parseDateTime(s: string) {
+  const ms = Date.parse(s.replace(' ', 'T'))
+  return Number.isFinite(ms) ? ms : 0
+}
+function windowMs(range: DashboardRange) {
+  if (range === '24h') return 24 * 60 * 60 * 1000
+  if (range === '7d') return 7 * 24 * 60 * 60 * 1000
+  if (range === '15d') return 15 * 24 * 60 * 60 * 1000
+  if (range === '30d') return 30 * 24 * 60 * 60 * 1000
+  return null
+}
+const timeWindow = computed(() => {
+  const allTimes: number[] = []
+  for (const r of pushRecords) allTimes.push(parseDateTime(r.pushedAt))
+  for (const b of initialBugs) allTimes.push(parseDateTime(b.time))
+  const end = Math.max(0, ...allTimes)
+  const w = windowMs(rangeRef.value)
+  if (!w) return null
+  return { start: end - w, end }
+})
+function inWindow(ts: number) {
+  const w = timeWindow.value
+  if (!w) return true
+  return ts >= w.start && ts <= w.end
+}
+const windowedPushRecords = computed(() => {
+  const filtered = pushRecords.filter((r) => inWindow(parseDateTime(r.pushedAt)))
+  return filtered.length ? filtered : pushRecords
+})
+const windowedBugs = computed(() => {
+  const filtered = initialBugs.filter((b) => inWindow(parseDateTime(b.time)))
+  return filtered.length ? filtered : initialBugs
+})
+
 const mainTabs = computed(() => [
-  { key: 'push', label: '策略推送监控', badge: String(pushRecords.length) },
-  { key: 'abnormal', label: '异常监控', badge: String(initialBugs.length) },
+  { key: 'push', label: '策略推送监控', badge: String(windowedPushRecords.value.length) },
+  { key: 'abnormal', label: '异常监控', badge: String(windowedBugs.value.length) },
 ])
 
 const mainTab = ref<'push' | 'abnormal'>((route.query.tab as any) === 'abnormal' ? 'abnormal' : 'push')
@@ -422,11 +457,11 @@ function closePrompt() {
 
 const bugQ = ref('')
 const bugAction = ref<ActionType | '全部'>('全部')
-const bugs = ref<BugRow[]>(initialBugs)
+const bugs = computed(() => windowedBugs.value)
 
 const allTags = computed(() => {
   const set = new Set<UserTag>()
-  for (const r of pushRecords) {
+  for (const r of windowedPushRecords.value) {
     for (const t of r.userTags ?? []) {
       if (normalizeTag(t)) set.add(t)
     }
@@ -436,7 +471,7 @@ const allTags = computed(() => {
 
 const filteredPushes = computed(() => {
   const keyword = q.value.trim()
-  return pushRecords.filter((r) => {
+  return windowedPushRecords.value.filter((r) => {
     if (strategyPackKey.value !== '全部' && r.strategyKey !== strategyPackKey.value) return false
     if (tag.value !== '全部' && !(r.userTags ?? []).includes(tag.value)) return false
     if (action.value !== '全部' && (r.action ?? r.type) !== action.value) return false
@@ -488,11 +523,11 @@ const bugDetailPayload = computed(() => {
 })
 
 const health = computed(() => {
-  const pushTotal = pushRecords.length
-  const executed = pushRecords.filter((r) => r.status === '已执行' || r.status === '已成交').length
-  const dealt = pushRecords.filter((r) => r.status === '已成交').length
+  const pushTotal = windowedPushRecords.value.length
+  const executed = windowedPushRecords.value.filter((r) => r.status === '已执行' || r.status === '已成交').length
+  const dealt = windowedPushRecords.value.filter((r) => r.status === '已成交').length
   const pushIdSet = new Set<string>()
-  for (const r of pushRecords) pushIdSet.add(r.pushId ?? r.strategyId)
+  for (const r of windowedPushRecords.value) pushIdSet.add(r.pushId ?? r.strategyId)
   const errorPushIds = new Set<string>()
   for (const b of bugs.value) {
     const pid = b.pushId ?? b.strategyId

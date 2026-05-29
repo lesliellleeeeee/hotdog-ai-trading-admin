@@ -339,13 +339,13 @@ export const dashboardDataByRange: Record<DashboardRange, DashboardSnapshot> = {
 
 export const collectionPool: CollectionPoolRow[] = [
   { collection: '金丝猴', productId: 'PID_DD_0101', currentStatus: '寄售中', lastPriceCny: 128.6, bestBidCny: 128.1, bestAskCny: 129.7, gapCny: 1.6, bidStatus: '强势', updatedAt: '2026-05-25 16:18:01', risk: '中' },
-  { collection: '金丝猴', productId: 'PID_DD_0102', currentStatus: '未挂单', lastPriceCny: 132.4, bestBidCny: 131.6, bestAskCny: 134.2, gapCny: 2.6, bidStatus: '平稳', updatedAt: '2026-05-25 16:17:22', risk: '中' },
-  { collection: '扬州鳄', productId: 'PID_JCH_0201', currentStatus: '未挂单', lastPriceCny: 96.2, bestBidCny: 95.7, bestAskCny: 97.8, gapCny: 2.1, bidStatus: '平稳', updatedAt: '2026-05-25 16:17:52', risk: '低' },
-  { collection: '扬州鳄', productId: 'PID_JCH_0202', currentStatus: '已撤销', lastPriceCny: 101.4, bestBidCny: 100.3, bestAskCny: 103.9, gapCny: 3.6, bidStatus: '疲弱', updatedAt: '2026-05-25 16:16:40', risk: '中' },
+  { collection: '金丝猴', productId: 'PID_DD_0102', currentStatus: '未挂单', lastPriceCny: 132.4, bestBidCny: 131.6, bestAskCny: 134.2, gapCny: 2.6, bidStatus: '平稳', updatedAt: '2026-05-23 11:17:22', risk: '中' },
+  { collection: '扬州鳄', productId: 'PID_JCH_0201', currentStatus: '未挂单', lastPriceCny: 96.2, bestBidCny: 95.7, bestAskCny: 97.8, gapCny: 2.1, bidStatus: '平稳', updatedAt: '2026-05-18 09:17:52', risk: '低' },
+  { collection: '扬州鳄', productId: 'PID_JCH_0202', currentStatus: '已撤销', lastPriceCny: 101.4, bestBidCny: 100.3, bestAskCny: 103.9, gapCny: 3.6, bidStatus: '疲弱', updatedAt: '2026-05-10 19:16:40', risk: '中' },
   { collection: '大熊猫', productId: 'PID_MM_0301', currentStatus: '寄售中', lastPriceCny: 221.5, bestBidCny: 219.8, bestAskCny: 225.6, gapCny: 5.8, bidStatus: '疲弱', updatedAt: '2026-05-25 16:17:10', risk: '高' },
-  { collection: '大熊猫', productId: 'PID_MM_0302', currentStatus: '已撤销', lastPriceCny: 214.8, bestBidCny: 212.1, bestAskCny: 218.9, gapCny: 6.8, bidStatus: '疲弱', updatedAt: '2026-05-25 16:15:58', risk: '高' },
-  { collection: '雪豹', productId: 'PID_DL_0401', currentStatus: '已成交', lastPriceCny: 58.7, bestBidCny: 57.1, bestAskCny: 60.8, gapCny: 3.7, bidStatus: '平稳', updatedAt: '2026-05-25 16:16:01', risk: '中' },
-  { collection: '雪豹', productId: 'PID_DL_0402', currentStatus: '寄售中', lastPriceCny: 62.1, bestBidCny: 60.9, bestAskCny: 64.6, gapCny: 3.7, bidStatus: '疲弱', updatedAt: '2026-05-25 16:15:11', risk: '中' },
+  { collection: '大熊猫', productId: 'PID_MM_0302', currentStatus: '已撤销', lastPriceCny: 214.8, bestBidCny: 212.1, bestAskCny: 218.9, gapCny: 6.8, bidStatus: '疲弱', updatedAt: '2026-05-24 08:15:58', risk: '高' },
+  { collection: '雪豹', productId: 'PID_DL_0401', currentStatus: '已成交', lastPriceCny: 58.7, bestBidCny: 57.1, bestAskCny: 60.8, gapCny: 3.7, bidStatus: '平稳', updatedAt: '2026-05-20 14:16:01', risk: '中' },
+  { collection: '雪豹', productId: 'PID_DL_0402', currentStatus: '寄售中', lastPriceCny: 62.1, bestBidCny: 60.9, bestAskCny: 64.6, gapCny: 3.7, bidStatus: '疲弱', updatedAt: '2026-05-02 10:15:11', risk: '中' },
 ]
 
 export const gapRank: GapRankRow[] = [
@@ -378,28 +378,28 @@ export const volatility: VolatilityRow[] = [
 export const buyOrders: BuyOrderRow[] = [
   { orderId: 'BID_902341', collection: '扬州鳄', productId: 'PID_JCH_0201', buyerUserId: 'U_120044', buyerIsBot: false, priceCny: 95.7, quantity: 1, status: '已成交', filledSeller: 'U_309912', createdAt: '2026-05-25 15:40:18', filledAt: '2026-05-25 15:42:09', aiTriggered: true, strategyId: 'Strategy_7F23' },
   { orderId: 'BID_902355', collection: '雪豹', productId: 'PID_DL_0401', buyerUserId: 'BOT_1002', buyerIsBot: true, priceCny: 57.1, quantity: 1, status: '待成交', createdAt: '2026-05-25 15:55:44', aiTriggered: true, strategyId: 'Strategy_12A8' },
-  { orderId: 'BID_902366', collection: '金丝猴', productId: 'PID_DD_0101', buyerUserId: 'U_882001', buyerIsBot: false, priceCny: 128.1, quantity: 1, status: '已撤销', createdAt: '2026-05-25 14:22:12', aiTriggered: false },
-  { orderId: 'BID_902380', collection: '大熊猫', productId: 'PID_MM_0302', buyerUserId: 'BOT_1001', buyerIsBot: true, priceCny: 212.1, quantity: 1, status: '已成交', filledSeller: 'U_990110', createdAt: '2026-05-25 13:10:01', filledAt: '2026-05-25 13:12:08', aiTriggered: true, strategyId: 'Strategy_8C11' },
+  { orderId: 'BID_902366', collection: '金丝猴', productId: 'PID_DD_0101', buyerUserId: 'U_882001', buyerIsBot: false, priceCny: 128.1, quantity: 1, status: '已撤销', createdAt: '2026-05-12 14:22:12', aiTriggered: false },
+  { orderId: 'BID_902380', collection: '大熊猫', productId: 'PID_MM_0302', buyerUserId: 'BOT_1001', buyerIsBot: true, priceCny: 212.1, quantity: 1, status: '已成交', filledSeller: 'U_990110', createdAt: '2026-05-22 13:10:01', filledAt: '2026-05-22 13:12:08', aiTriggered: true, strategyId: 'Strategy_8C11' },
   { orderId: 'BID_902401', collection: '金丝猴', productId: 'PID_DD_0102', buyerUserId: 'U_442190', buyerIsBot: false, priceCny: 131.6, quantity: 1, status: '待成交', createdAt: '2026-05-25 16:02:39', aiTriggered: false },
-  { orderId: 'BID_902420', collection: '金丝猴', productId: 'PID_DD_0102', buyerUserId: 'BOT_1004', buyerIsBot: true, priceCny: 131.6, quantity: 1, status: '待成交', createdAt: '2026-05-25 15:58:07', aiTriggered: true, strategyId: 'Strategy_DD02' },
-  { orderId: 'BID_902433', collection: '大熊猫', productId: 'PID_MM_0301', buyerUserId: 'U_113003', buyerIsBot: false, priceCny: 219.8, quantity: 1, status: '已成交', filledSeller: 'BOT_1003', createdAt: '2026-05-25 15:12:30', filledAt: '2026-05-25 15:15:12', aiTriggered: true, strategyId: 'Strategy_2A19' },
+  { orderId: 'BID_902420', collection: '金丝猴', productId: 'PID_DD_0102', buyerUserId: 'BOT_1004', buyerIsBot: true, priceCny: 131.6, quantity: 1, status: '待成交', createdAt: '2026-05-24 20:58:07', aiTriggered: true, strategyId: 'Strategy_DD02' },
+  { orderId: 'BID_902433', collection: '大熊猫', productId: 'PID_MM_0301', buyerUserId: 'U_113003', buyerIsBot: false, priceCny: 219.8, quantity: 1, status: '已成交', filledSeller: 'BOT_1003', createdAt: '2026-05-19 15:12:30', filledAt: '2026-05-19 15:15:12', aiTriggered: true, strategyId: 'Strategy_2A19' },
 ]
 
 export const listings: ListingRow[] = [
-  { listingId: 'ASK_552210', collection: '大熊猫', productId: 'PID_MM_0301', sellerUserId: 'BOT_1003', sellerIsBot: true, priceCny: 225.6, status: '寄售中', createdAt: '2026-05-25 13:30:18', aiTriggered: true, strategyId: 'Strategy_2A19' },
+  { listingId: 'ASK_552210', collection: '大熊猫', productId: 'PID_MM_0301', sellerUserId: 'BOT_1003', sellerIsBot: true, priceCny: 225.6, status: '寄售中', createdAt: '2026-05-19 13:30:18', aiTriggered: true, strategyId: 'Strategy_2A19' },
   { listingId: 'ASK_552232', collection: '扬州鳄', productId: 'PID_JCH_0201', sellerUserId: 'U_301110', sellerIsBot: false, priceCny: 97.8, status: '已成交', buyerUserId: 'BOT_1001', createdAt: '2026-05-25 14:02:31', filledAt: '2026-05-25 14:04:02', aiTriggered: true, strategyId: 'Strategy_7F23' },
-  { listingId: 'ASK_552250', collection: '金丝猴', productId: 'PID_DD_0102', sellerUserId: 'U_552901', sellerIsBot: false, priceCny: 134.2, status: '寄售中', createdAt: '2026-05-25 15:40:55', aiTriggered: false },
-  { listingId: 'ASK_552266', collection: '雪豹', productId: 'PID_DL_0402', sellerUserId: 'BOT_1002', sellerIsBot: true, priceCny: 64.6, status: '已撤销', createdAt: '2026-05-25 12:20:12', aiTriggered: true, strategyId: 'Strategy_40B2' },
+  { listingId: 'ASK_552250', collection: '金丝猴', productId: 'PID_DD_0102', sellerUserId: 'U_552901', sellerIsBot: false, priceCny: 134.2, status: '寄售中', createdAt: '2026-05-24 11:40:55', aiTriggered: false },
+  { listingId: 'ASK_552266', collection: '雪豹', productId: 'PID_DL_0402', sellerUserId: 'BOT_1002', sellerIsBot: true, priceCny: 64.6, status: '已撤销', createdAt: '2026-05-03 12:20:12', aiTriggered: true, strategyId: 'Strategy_40B2' },
   { listingId: 'ASK_552277', collection: '金丝猴', productId: 'PID_DD_0101', sellerUserId: 'U_880220', sellerIsBot: false, priceCny: 129.7, status: '寄售中', createdAt: '2026-05-25 16:05:18', aiTriggered: false },
-  { listingId: 'ASK_552290', collection: '雪豹', productId: 'PID_DL_0401', sellerUserId: 'BOT_1004', sellerIsBot: true, priceCny: 60.8, status: '寄售中', createdAt: '2026-05-25 15:00:08', aiTriggered: true, strategyId: 'Strategy_DD02' },
+  { listingId: 'ASK_552290', collection: '雪豹', productId: 'PID_DL_0401', sellerUserId: 'BOT_1004', sellerIsBot: true, priceCny: 60.8, status: '寄售中', createdAt: '2026-05-22 15:00:08', aiTriggered: true, strategyId: 'Strategy_DD02' },
 ]
 
 export const trades: TradeRow[] = [
   { tradeId: 'TRD_770091', time: '2026-05-25 15:42:09', collection: '扬州鳄', productId: 'PID_JCH_0201', buyerUserId: 'U_120044', buyerIsBot: false, sellerUserId: 'U_309912', sellerIsBot: false, priceCny: 95.8, amountCny: 95.8, buyerStrategyId: 'Strategy_7F23', aiMediated: true },
-  { tradeId: 'TRD_770102', time: '2026-05-25 14:04:02', collection: '扬州鳄', productId: 'PID_JCH_0201', buyerUserId: 'BOT_1001', buyerIsBot: true, sellerUserId: 'U_301110', sellerIsBot: false, priceCny: 97.8, amountCny: 97.8, buyerStrategyId: 'Strategy_7F23', aiMediated: true },
-  { tradeId: 'TRD_770144', time: '2026-05-25 13:12:08', collection: '大熊猫', productId: 'PID_MM_0302', buyerUserId: 'BOT_1001', buyerIsBot: true, sellerUserId: 'U_990110', sellerIsBot: false, priceCny: 212.1, amountCny: 212.1, buyerStrategyId: 'Strategy_8C11', aiMediated: true },
+  { tradeId: 'TRD_770102', time: '2026-05-24 14:04:02', collection: '扬州鳄', productId: 'PID_JCH_0201', buyerUserId: 'BOT_1001', buyerIsBot: true, sellerUserId: 'U_301110', sellerIsBot: false, priceCny: 97.8, amountCny: 97.8, buyerStrategyId: 'Strategy_7F23', aiMediated: true },
+  { tradeId: 'TRD_770144', time: '2026-05-22 13:12:08', collection: '大熊猫', productId: 'PID_MM_0302', buyerUserId: 'BOT_1001', buyerIsBot: true, sellerUserId: 'U_990110', sellerIsBot: false, priceCny: 212.1, amountCny: 212.1, buyerStrategyId: 'Strategy_8C11', aiMediated: true },
   { tradeId: 'TRD_770190', time: '2026-05-25 15:15:12', collection: '大熊猫', productId: 'PID_MM_0301', buyerUserId: 'U_113003', buyerIsBot: false, sellerUserId: 'BOT_1003', sellerIsBot: true, priceCny: 220.2, amountCny: 220.2, sellerStrategyId: 'Strategy_2A19', aiMediated: true },
-  { tradeId: 'TRD_770211', time: '2026-05-25 12:58:41', collection: '金丝猴', productId: 'PID_DD_0101', buyerUserId: 'U_778801', buyerIsBot: false, sellerUserId: 'U_881002', sellerIsBot: false, priceCny: 128.6, amountCny: 128.6, aiMediated: false },
+  { tradeId: 'TRD_770211', time: '2026-05-12 12:58:41', collection: '金丝猴', productId: 'PID_DD_0101', buyerUserId: 'U_778801', buyerIsBot: false, sellerUserId: 'U_881002', sellerIsBot: false, priceCny: 128.6, amountCny: 128.6, aiMediated: false },
   { tradeId: 'TRD_770240', time: '2026-05-25 16:10:10', collection: '雪豹', productId: 'PID_DL_0401', buyerUserId: 'BOT_1004', buyerIsBot: true, sellerUserId: 'U_880220', sellerIsBot: false, priceCny: 60.8, amountCny: 60.8, buyerStrategyId: 'Strategy_DD02', aiMediated: true },
 ]
 
@@ -565,10 +565,15 @@ function pad2(n: number) {
 }
 
 function makeTime(i: number) {
+  const base = new Date(2026, 4, 25, 0, 0, 0)
+  base.setDate(base.getDate() - (i % 28))
+  const yyyy = base.getFullYear()
+  const MM = pad2(base.getMonth() + 1)
+  const dd = pad2(base.getDate())
   const HH = pad2(9 + Math.floor(i / 12) % 10)
   const mm = pad2((i * 7) % 60)
   const ss = pad2((i * 13) % 60)
-  return `2026-05-25 ${HH}:${mm}:${ss}`
+  return `${yyyy}-${MM}-${dd} ${HH}:${mm}:${ss}`
 }
 
 function makePushId(n: number) {
@@ -712,11 +717,11 @@ export const prompts: PromptRow[] = [
     strategyCount: 824,
     abnormalCount: 12,
     updatedAt: '2026-05-24 21:40:18',
-    inputSpec: ['collection', 'product_id', 'orderbook', 'recent_trades', 'inventory', 'risk_flags'],
+    inputSpec: ['collection', 'item_id', 'orderbook', 'recent_trades', 'inventory', 'risk_flags'],
     outputSpec: ['action', 'price', 'qty', 'confidence', 'reason', 'risk_flags', 'constraints'],
     keyRules: ['禁止输出 qty=0 的 BUY/LIST', 'risk_flags 包含 SLIPPAGE_RISK 时必须降低 qty', '输出 JSON 必须包含 action/price/qty/confidence'],
     body:
-      '你是 HOTDOG AI交易大赛的策略引擎，目标是在控制风险的前提下提升成交量与收益。\n\n输入：{collection, product_id, orderbook, recent_trades, inventory, risk_flags}\n\n输出（严格 JSON）：\n{\n  "action": "BUY|LIST|ADJUST_ASK|HOLD|RISK_ALERT",\n  "price": number,\n  "qty": number,\n  "confidence": number,\n  "reason": string,\n  "risk_flags": string[],\n  "constraints": { "max_slippage": number, "min_qty": number }\n}\n\n关键规则：\n- price 必须位于合理区间（best_bid ~ best_ask）或附带解释\n- qty 必须为正整数\n- confidence 取值范围 0~1\n- 当市场波动等级为高时，优先输出 RISK_ALERT 或降低 qty\n',
+      '你是 HOTDOG AI交易大赛的策略引擎，目标是在控制风险的前提下提升成交量与收益。\n\n输入：{collection, item_id, orderbook, recent_trades, inventory, risk_flags}\n\n输出（严格 JSON）：\n{\n  "action": "BUY|LIST|ADJUST_ASK|HOLD|RISK_ALERT",\n  "price": number,\n  "qty": number,\n  "confidence": number,\n  "reason": string,\n  "risk_flags": string[],\n  "constraints": { "max_slippage": number, "min_qty": number }\n}\n\n关键规则：\n- price 必须位于合理区间（best_bid ~ best_ask）或附带解释\n- qty 必须为正整数\n- confidence 取值范围 0~1\n- 当市场波动等级为高时，优先输出 RISK_ALERT 或降低 qty\n',
   },
   {
     version: 'Prompt_v1.2.0',
@@ -729,7 +734,7 @@ export const prompts: PromptRow[] = [
     strategyCount: 640,
     abnormalCount: 18,
     updatedAt: '2026-05-16 19:12:51',
-    inputSpec: ['collection', 'product_id', 'trend', 'heat', 'gap', 'bot_ratio'],
+    inputSpec: ['collection', 'item_id', 'trend', 'heat', 'gap', 'bot_ratio'],
     outputSpec: ['action', 'price', 'qty', 'confidence', 'signals', 'reason'],
     keyRules: ['动量为 UP 且 heat>=B 时可 BUY', 'gap>5% 时降低 qty', '输出不得包含多余字段'],
     body:
